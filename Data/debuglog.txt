@@ -1,0 +1,98 @@
+
+================================================================
+
+[Started battle] Single wild battle (1 trainer(s) vs. 1 wild Pokémon)
+"Oh! A wild Pidgeot appeared!"
+"Go! Abomasnow!"
+[Round order] The wild Pidgeot (1), Abomasnow (0)
+[Ability triggered] Abomasnow's Snow Warning
+"It started to hail!"
+
+===== Round 1 =====
+
+[AI] Pidgeot (1) is considering using Quick Attack against Abomasnow (0)...
+[AI] Pidgeot (1) is considering using Whirlwind against Abomasnow (0)...
+[AI] Pidgeot (1) is considering using Twister...
+[AI] Pidgeot (1) is considering using Feather Dance against Abomasnow (0)...
+[AI] Move choices for Pidgeot (1):
+   *  20.0% to use Quick Attack (target 0): score 100
+   *  20.0% to use Quick Attack (target 0): score 100
+   *  20.0% to use Whirlwind (target 0): score 100
+   *  20.0% to use Twister: score 100
+   *  20.0% to use Feather Dance (target 0): score 100
+   => will use Quick Attack (target 0)
+
+[Round order] The wild Pidgeot (1), Abomasnow (0)
+
+[Use move] The wild Pidgeot (1) used Quick Attack
+"The wild Pidgeot used Quick Attack!"
+[HP change] Abomasnow lost 15 HP (97 -> 82)
+[Use move] Abomasnow (0) used Borealis
+"Abomasnow used Borealis!"
+"The wild Pidgeot was frostbitten!"
+
+[End of round 1]
+"The snow is falling in sheets."
+[HP change] The wild Pidgeot lost 6 HP (100 -> 94)
+"The wild Pidgeot is hurt by its frostbite!"
+
+===== Round 2 =====
+
+[AI] Pidgeot (1) is considering using Quick Attack against Abomasnow (0)...
+[AI] Pidgeot (1) is considering using Whirlwind against Abomasnow (0)...
+[AI] Pidgeot (1) is considering using Twister...
+[AI] Pidgeot (1) is considering using Feather Dance against Abomasnow (0)...
+[AI] Move choices for Pidgeot (1):
+   *  20.0% to use Quick Attack (target 0): score 100
+   *  20.0% to use Quick Attack (target 0): score 100
+   *  20.0% to use Whirlwind (target 0): score 100
+   *  20.0% to use Twister: score 100
+   *  20.0% to use Feather Dance (target 0): score 100
+   => will use Whirlwind (target 0)
+
+[Round order] Abomasnow (0), the wild Pidgeot (1)
+
+[Use move] Abomasnow (0) used Icy Wind
+"Abomasnow used Icy Wind!"
+[HP change] The wild Pidgeot lost 60 HP (94 -> 34)
+"It's super effective!"
+[Stat change] The wild Pidgeot's Speed changed by -1 (0 -> -1)
+"The wild Pidgeot's Speed fell!"
+[Use move] The wild Pidgeot (1) used Whirlwind
+"The wild Pidgeot used Whirlwind!"
+"But it failed!"
+[Move failed] In function code SwitchOutTargetStatusMove's def pbFailsAgainstTarget?
+
+[End of round 2]
+"The snow is falling in sheets."
+[HP change] The wild Pidgeot lost 6 HP (34 -> 28)
+"The wild Pidgeot is hurt by its frostbite!"
+
+===== Round 3 =====
+
+[AI] Pidgeot (1) is considering using Quick Attack against Abomasnow (0)...
+[AI] Pidgeot (1) is considering using Whirlwind against Abomasnow (0)...
+[AI] Pidgeot (1) is considering using Twister...
+[AI] Pidgeot (1) is considering using Feather Dance against Abomasnow (0)...
+[AI] Move choices for Pidgeot (1):
+   *  20.0% to use Quick Attack (target 0): score 100
+   *  20.0% to use Quick Attack (target 0): score 100
+   *  20.0% to use Whirlwind (target 0): score 100
+   *  20.0% to use Twister: score 100
+   *  20.0% to use Feather Dance (target 0): score 100
+   => will use Quick Attack (target 0)
+
+[Round order] The wild Pidgeot (1), Abomasnow (0)
+
+[Use move] The wild Pidgeot (1) used Quick Attack
+"The wild Pidgeot used Quick Attack!"
+[HP change] Abomasnow lost 14 HP (82 -> 68)
+[Use move] Abomasnow (0) used Icy Wind
+"Abomasnow used Icy Wind!"
+[HP change] The wild Pidgeot lost 28 HP (28 -> 0)
+"It's super effective!"
+"The wild Pidgeot fainted!"
+"Abomasnow got 1489 Exp. Points!"
+
+===== Player won =====
+
