@@ -50,7 +50,7 @@ class Battle::Battler
       # End Sleep
       if (target.status == :SLEEP && move.disturbSleep? &&
          !target.effects[PBEffects::StayAsleep] && move.damagingMove?)
-        target.pbCureStatus
+        target.pbCureStatus(true, true)
       elsif (target.effects[PBEffects::StayAsleep])
         target.effects[PBEffects::StayAsleep] = false
       end

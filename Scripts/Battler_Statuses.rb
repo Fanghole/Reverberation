@@ -465,12 +465,18 @@ class Battle::Battler
     PBDebug.log("[Status continues] #{pbThis}'s sleep count is #{@statusCount}") if self.status == :SLEEP
   end
 
-  def pbCureStatus(showMessages = true)
+  def pbCureStatus(showMessages = true, forcedAwake = false)
     oldStatus = status
     self.status = :NONE
     if showMessages
       case oldStatus
-      when :SLEEP     then @battle.pbDisplay(_INTL("{1} woke up!", pbThis))
+      when :SLEEP
+        if forcedAwake && !fainted?
+          effects[PBEffects::Yawn] = 2
+          @battle.pbDisplay(_INTL("{1} woke up too suddenly! It's still a bit drowsy...", pbThis))
+        else
+          @battle.pbDisplay(_INTL("{1} woke up!", pbThis))
+        end
       when :POISON    then @battle.pbDisplay(_INTL("{1} was cured of its poisoning.", pbThis))
       when :BURN      then @battle.pbDisplay(_INTL("{1}'s burn was healed.", pbThis))
       when :PARALYSIS then @battle.pbDisplay(_INTL("{1} was cured of paralysis.", pbThis))
