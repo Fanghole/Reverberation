@@ -166,9 +166,17 @@ class Battle
   def pbEORHealingEffects(priority)
     # Deep Sleep
     priority.each do |battler|
-      next if !(battler.status == :SLEEP && battler.statusCount > 5)
+      next if !(battler.status == :SLEEP && battler.statusCount < 6)
       next if !battler.canHeal?
       hpGain = battler.totalhp / 8
+      battler.pbRecoverHP(hpGain)
+      pbDisplay(_INTL("{1}'s sleep restored its HP!", battler.pbThis))
+    end
+    # Deep Sleep
+    priority.each do |battler|
+      next if !(battler.status == :SLEEP && battler.statusCount > 5)
+      next if !battler.canHeal?
+      hpGain = battler.totalhp / 4
       battler.pbRecoverHP(hpGain)
       pbDisplay(_INTL("{1}'s deep sleep restored its HP!", battler.pbThis))
     end

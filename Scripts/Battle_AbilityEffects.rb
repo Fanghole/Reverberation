@@ -2439,7 +2439,7 @@ Battle::AbilityEffects::EndOfRoundEffect.add(:BADDREAMS,
       battle.pbShowAbilitySplash(battler)
       next if !b.takesIndirectDamage?(Battle::Scene::USE_ABILITY_SPLASH)
       b.effects[PBEffects::StayAsleep] = true
-      b.pbTakeEffectDamage(b.totalhp / 8) do |hp_lost|
+      b.pbTakeEffectDamage(b.totalhp / 4) do |hp_lost|
         b.effects[PBEffects::StayAsleep] = false
         if Battle::Scene::USE_ABILITY_SPLASH
           battle.pbDisplay(_INTL("{1} is tormented!", b.pbThis))
