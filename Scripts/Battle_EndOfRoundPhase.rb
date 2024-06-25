@@ -328,9 +328,10 @@ class Battle
   #=============================================================================
   # End Of Round end effects that apply to a battler
   #=============================================================================
-  def pbEORCountDownBattlerEffect(priority, effect)
+  def pbEORCountDownBattlerEffect(priority, effect, effectName)
     priority.each do |battler|
       next if battler.fainted? || battler.effects[effect] == 0
+      pbDisplay(_INTL("{1} is still {2}!", battler.pbThis, effectName))
       battler.effects[effect] -= 1
       yield battler if block_given? && battler.effects[effect] == 0
     end
@@ -338,7 +339,7 @@ class Battle
 
   def pbEOREndBattlerEffects(priority)
     # Taunt
-    pbEORCountDownBattlerEffect(priority, PBEffects::Taunt) do |battler|
+    pbEORCountDownBattlerEffect(priority, PBEffects::Taunt, 'taunted') do |battler|
       pbDisplay(_INTL("{1}'s taunt wore off!", battler.pbThis))
     end
     # Encore
@@ -358,29 +359,29 @@ class Battle
       end
     end
     # Disable/Cursed Body
-    pbEORCountDownBattlerEffect(priority, PBEffects::Disable) do |battler|
+    pbEORCountDownBattlerEffect(priority, PBEffects::Disable, 'disabled') do |battler|
       battler.effects[PBEffects::DisableMove] = nil
       pbDisplay(_INTL("{1} is no longer disabled!", battler.pbThis))
     end
     # Magnet Rise
-    pbEORCountDownBattlerEffect(priority, PBEffects::MagnetRise) do |battler|
+    pbEORCountDownBattlerEffect(priority, PBEffects::MagnetRise, 'floating from magnetism') do |battler|
       pbDisplay(_INTL("{1}'s electromagnetism wore off!", battler.pbThis))
     end
     # Telekinesis
-    pbEORCountDownBattlerEffect(priority, PBEffects::Telekinesis) do |battler|
+    pbEORCountDownBattlerEffect(priority, PBEffects::Telekinesis, 'under telekinesis') do |battler|
       pbDisplay(_INTL("{1} was freed from the telekinesis!", battler.pbThis))
     end
     # Heal Block
-    pbEORCountDownBattlerEffect(priority, PBEffects::HealBlock) do |battler|
+    pbEORCountDownBattlerEffect(priority, PBEffects::HealBlock, 'heal blocked') do |battler|
       pbDisplay(_INTL("{1}'s Heal Block wore off!", battler.pbThis))
     end
     # Embargo
-    pbEORCountDownBattlerEffect(priority, PBEffects::Embargo) do |battler|
+    pbEORCountDownBattlerEffect(priority, PBEffects::Embargo, 'can\'t use items') do |battler|
       pbDisplay(_INTL("{1} can use items again!", battler.pbThis))
       battler.pbItemTerrainStatBoostCheck
     end
     # Yawn
-    pbEORCountDownBattlerEffect(priority, PBEffects::Yawn) do |battler|
+    pbEORCountDownBattlerEffect(priority, PBEffects::Yawn, 'drowsy') do |battler|
       if battler.pbCanSleepYawn?
         PBDebug.log("[Lingering effect] #{battler.pbThis} fell asleep because of Yawn")
         battler.pbSleep

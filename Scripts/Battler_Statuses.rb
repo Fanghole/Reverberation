@@ -44,20 +44,20 @@ class Battle::Battler
     end
     # Trying to replace a status problem with another one
     if self.status != :NONE && !ignoreStatus && !(self_inflicted && move)   # Rest can replace a status problem
-      @battle.pbDisplay(_INTL("It doesn't affect {1}...", pbThis(true))) if showMessages
+      @battle.pbDisplay(_INTL("{1} alreaady has a major status condition...", pbThis(true))) if showMessages
       return false
     end
     # Trying to inflict a status problem on a Pokémon behind a substitute
     if @effects[PBEffects::Substitute] > 0 && !(move && move.ignoresSubstitute?(user)) &&
        !self_inflicted
-      @battle.pbDisplay(_INTL("It doesn't affect {1}...", pbThis(true))) if showMessages
+      @battle.pbDisplay(_INTL("But {1} blocked it with it's substitute...", pbThis(true))) if showMessages
       return false
     end
     # Weather immunity
-    if newStatus == :FROZEN && [:Sun, :HarshSun].include?(effectiveWeather)
-      @battle.pbDisplay(_INTL("It doesn't affect {1}...", pbThis(true))) if showMessages
-      return false
-    end
+    # if newStatus == :FROZEN && [:Sun, :HarshSun].include?(effectiveWeather)
+    #  @battle.pbDisplay(_INTL("It doesn't affect {1}...", pbThis(true))) if showMessages
+    #  return false
+    # end
     # Terrains immunity
     if affectedByTerrain?
       case @battle.field.terrain
@@ -503,7 +503,7 @@ class Battle::Battler
     end
     if @effects[PBEffects::Substitute] > 0 && !(move && move.ignoresSubstitute?(user)) &&
        !selfInflicted
-      @battle.pbDisplay(_INTL("But it failed!")) if showMessages
+      @battle.pbDisplay(_INTL("But it was blocked by a substitute!")) if showMessages
       return false
     end
     # Terrains immunity
@@ -562,13 +562,13 @@ class Battle::Battler
     return false if fainted?
     return false if !user || user.fainted?
     if @effects[PBEffects::Attract] >= 0
-      @battle.pbDisplay(_INTL("{1} is unaffected!", pbThis)) if showMessages
+      @battle.pbDisplay(_INTL("{1} is already in love!", pbThis)) if showMessages
       return false
     end
     agender = user.gender
     ogender = gender
     if agender == 2 || ogender == 2 || agender == ogender
-      @battle.pbDisplay(_INTL("{1} is unaffected!", pbThis)) if showMessages
+      @battle.pbDisplay(_INTL("{1} isn't feeling attracted!", pbThis)) if showMessages
       return false
     end
     if !@battle.moldBreaker
@@ -624,6 +624,7 @@ class Battle::Battler
   # Flinching
   #=============================================================================
   def pbFlinch(_user = nil)
+    @battle.pbDisplay(_INTL("{1}'s Normal typing means it won't flinch!", pbThis)) if showMessages && pbHasType?(:NORMAL)
     return if (hasActiveAbility?(:INNERFOCUS) && !@battle.moldBreaker) || pbHasType?(:NORMAL)
     @effects[PBEffects::Flinch] = true
   end
