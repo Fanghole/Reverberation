@@ -148,8 +148,9 @@ Pokemon = BLISSEY,50
     Shiny = yes
 Pokemon = SUNKERN,100
     Moves = SPORE,CONFUSERAY,SCRATCH
-Pokemon = PIKACHU,50
+Pokemon = ELECTRODE,50
     Moves = NUZZLE
+    AbilityIndex = 0
 #-------------------------------
 [BEAUTY,Test Bitch,1]
 LoseText = Oops again!
