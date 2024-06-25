@@ -977,18 +977,8 @@ Battle::AbilityEffects::MoveImmunity.add(:SAPSIPPER,
 
 Battle::AbilityEffects::MoveImmunity.add(:SOUNDPROOF,
   proc { |ability, user, target, move, type, battle, show_message|
-    next false if !move.soundMove?
-    next false if Settings::MECHANICS_GENERATION >= 8 && user.index == target.index
-    if show_message
-      battle.pbShowAbilitySplash(target)
-      if Battle::Scene::USE_ABILITY_SPLASH
-        battle.pbDisplay(_INTL("It doesn't affect {1}...", target.pbThis(true)))
-      else
-        battle.pbDisplay(_INTL("{1}'s {2} blocks {3}!", target.pbThis, target.abilityName, move.name))
-      end
-      battle.pbHideAbilitySplash(target)
-    end
-    next true
+  next target.pbMoveImmunityStatRaisingAbility(user, move, type,
+     :SOUND, :DEFENSE, 1, show_message)
   }
 )
 
