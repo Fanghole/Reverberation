@@ -339,9 +339,9 @@ class Battle
   def pbEORCountDownBattlerEffect(priority, effect, effectName)
     priority.each do |battler|
       next if battler.fainted? || battler.effects[effect] == 0
-      pbDisplay(_INTL("{1} is still {2}!", battler.pbThis, effectName))
       battler.effects[effect] -= 1
       yield battler if block_given? && battler.effects[effect] == 0
+      pbDisplay(_INTL("{1} is still {2}!", battler.pbThis, effectName))
     end
   end
 

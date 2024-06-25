@@ -44,7 +44,7 @@ class Battle::Battler
     end
     # Trying to replace a status problem with another one
     if self.status != :NONE && !ignoreStatus && !(self_inflicted && move)   # Rest can replace a status problem
-      @battle.pbDisplay(_INTL("{1} alreaady has a major status condition...", pbThis(true))) if showMessages
+      @battle.pbDisplay(_INTL("{1} already has a major status condition...", pbThis(false))) if showMessages
       return false
     end
     # Trying to inflict a status problem on a Pokémon behind a substitute
