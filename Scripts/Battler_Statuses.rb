@@ -624,7 +624,7 @@ class Battle::Battler
   # Flinching
   #=============================================================================
   def pbFlinch(_user = nil)
-    return if hasActiveAbility?(:INNERFOCUS) && !@battle.moldBreaker
+    return if (hasActiveAbility?(:INNERFOCUS) && !@battle.moldBreaker) || pbHasType?(:NORMAL)
     @effects[PBEffects::Flinch] = true
   end
 

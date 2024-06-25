@@ -422,6 +422,8 @@ class PokemonPartyPanel < Sprite
     status = -1
     if @pokemon.fainted?
       status = GameData::Status.count - 2
+    elsif @pokemon.status == :EROSION
+      status = GameData::Status.count
     elsif @pokemon.status != :NONE
       status = GameData::Status.get(@pokemon.status).icon_position
     elsif @pokemon.pokerusStage == 1

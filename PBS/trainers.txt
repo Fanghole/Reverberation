@@ -142,12 +142,12 @@ Pokemon = VENUSAUR,50
     Gender = male
     IV = 5,5,5,5,5,5
     Ball = MASTERBALL
-Pokemon = ABOMASNOW,5
-    Moves = BOREALIS, RUMBLE
+Pokemon = BLISSEY,50
+    Moves = THUNDERWAVE, RUMBLE
     AbilityIndex = 1
     Shiny = yes
 Pokemon = SUNKERN,100
-    Moves = SPORE,CONFUSERAY
+    Moves = SPORE,CONFUSERAY,SCRATCH
 Pokemon = PIKACHU,50
     Moves = NUZZLE
 #-------------------------------
