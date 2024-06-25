@@ -132,6 +132,6 @@ Immunities = DRAGON
 Name = Sound
 IconPosition = 19
 IsSpecialType = true
-Weaknesses = ICE,BUG
+Weaknesses = ELECTRIC,ICE,BUG
 Resistances = FIRE,STEEL
 Immunities = SOUND
