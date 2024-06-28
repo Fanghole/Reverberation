@@ -1,4 +1,3 @@
-# encoding: utf-8
 #===============================================================================
 # User steals the target's item, if the user has none itself. (Covet, Thief)
 # Items stolen from wild Pokémon are kept after the battle.

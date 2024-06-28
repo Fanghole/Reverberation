@@ -54,7 +54,7 @@ module Battle::AbilityEffects
   EndOfRoundEffect                 = AbilityHandlerHash.new
   EndOfRoundGainItem               = AbilityHandlerHash.new
   # Switching and fainting
-  CertainSwitching                 = AbilityHandlerHash.new   # None!
+  CertainSwitching                 = AbilityHandlerHash.new   # Run Away!
   TrappingByTarget                 = AbilityHandlerHash.new
   OnSwitchIn                       = AbilityHandlerHash.new
   OnSwitchOut                      = AbilityHandlerHash.new
@@ -1060,7 +1060,9 @@ Battle::AbilityEffects::ModifyMoveBaseType.add(:GALVANIZE,
 
 Battle::AbilityEffects::ModifyMoveBaseType.add(:LIQUIDVOICE,
   proc { |ability, user, move, type|
-    next :WATER if GameData::Type.exists?(:WATER) && move.soundMove?
+    next if type != :SOUND || !GameData::Type.exists?(:SOUND)
+    move.powerBoost = true
+    next :WATER
   }
 )
 
@@ -1078,6 +1080,20 @@ Battle::AbilityEffects::ModifyMoveBaseType.add(:PIXILATE,
     move.powerBoost = true
     next :FAIRY
   }
+)
+
+Battle::AbilityEffects::ModifyMoveBaseType.add(:PUNKROCK,
+  proc { |ability, user, move, type|
+    next if type != :SOUND || !GameData::Type.exists?(:SOUND)
+    move.powerBoost = true
+    next :ELECTRIC
+  }
+)
+
+Battle::AbilityEffects::ModifyMoveBaseType.add(:HEAVYMETAL,
+  next if type != :SOUND || !GameData::Type.exists?(:SOUND)
+  move.powerBoost = true
+  next :STEEL
 )
 
 Battle::AbilityEffects::ModifyMoveBaseType.add(:REFRIGERATE,
@@ -1202,7 +1218,7 @@ Battle::AbilityEffects::DamageCalcFromUser.add(:AERILATE,
   }
 )
 
-Battle::AbilityEffects::DamageCalcFromUser.copy(:AERILATE, :GALVANIZE, :NORMALIZE, :PIXILATE, :REFRIGERATE)
+Battle::AbilityEffects::DamageCalcFromUser.copy(:AERILATE, :GALVANIZE, :NORMALIZE, :PIXILATE, :REFRIGERATE, :PUNKROCK, :LIQUIDVOICE)
 
 Battle::AbilityEffects::DamageCalcFromUser.add(:ANALYTIC,
   proc { |ability, user, target, move, mults, power, type|
@@ -1326,12 +1342,6 @@ Battle::AbilityEffects::DamageCalcFromUser.add(:OVERGROW,
     if user.hp <= user.totalhp / 3 && type == :GRASS
       mults[:attack_multiplier] *= 1.5
     end
-  }
-)
-
-Battle::AbilityEffects::DamageCalcFromUser.add(:PUNKROCK,
-  proc { |ability, user, target, move, mults, power, type|
-    mults[:attack_multiplier] *= 1.3 if move.soundMove?
   }
 )
 
@@ -1515,6 +1525,20 @@ Battle::AbilityEffects::DamageCalcFromTarget.add(:FILTER,
     if Effectiveness.super_effective?(target.damageState.typeMod)
       mults[:final_damage_multiplier] *= 0.75
     end
+  }
+)
+
+Battle::AbilityEffects::DamageCalcFromTarget.add(:FILTER,
+  proc { |ability, user, target, move, mults, power, type|
+    if Effectiveness.super_effective?(target.damageState.typeMod)
+      mults[:final_damage_multiplier] *= 0.75
+    end
+  }
+)
+
+Battle::AbilityEffects::DamageCalcFromTarget.add(:HEAVYMETAL,
+  proc { |ability, user, target, move, mults, power, type|
+    mults[:power_multiplier] *= 0.75 if type == :SOUND
   }
 )
 
@@ -2056,6 +2080,25 @@ Battle::AbilityEffects::OnBeingHit.add(:WEAKARMOR,
   }
 )
 
+Battle::AbilityEffects::OnBeingHit.add(:KLUTZ,
+  proc { |ability, user, target, move, battle|
+    next if !move.physicalMove?
+    next if user.wild?   # Wild Pokémon can't knock off
+    next if user.fainted?
+    next if target.hasActiveAbility?(:STICKYHOLD) && !battle.moldBreaker
+    if battle.pbRandom(100) >= 30 && !(!target.item || target.unlosableItem?(target.item))
+      itemName = target.itemName
+      target.pbRemoveItem(false)
+      battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", target.pbThis, itemName))
+    end
+    if battle.pbRandom(100) >= 20 && !(!user.item || user.unlosableItem?(user.item))
+      itemName = user.itemName
+      user.pbRemoveItem(false)
+      battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", user.pbThis, itemName))
+    end
+  }
+)
+
 #===============================================================================
 # OnDealingHit handlers
 #===============================================================================
@@ -2079,6 +2122,26 @@ Battle::AbilityEffects::OnDealingHit.add(:POISONTOUCH,
       target.pbPoison(user, msg)
     end
     battle.pbHideAbilitySplash(user)
+  }
+)
+
+Battle::AbilityEffects::OnDealingHit.add(:KLUTZ,
+  proc { |ability, user, target, move, battle|
+    next if !move.physicalMove?
+    next if user.wild?   # Wild Pokémon can't knock off
+    next if user.fainted?
+    next if target.damageState.unaffected || target.damageState.substitute
+    next if target.hasActiveAbility?(:STICKYHOLD) && !battle.moldBreaker
+    if battle.pbRandom(100) >= 30 && !(!target.item || target.unlosableItem?(target.item))
+      itemName = target.itemName
+      target.pbRemoveItem(false)
+      battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", target.pbThis, itemName))
+    end
+    if battle.pbRandom(100) >= 20 && !(!user.item || user.unlosableItem?(user.item))
+      itemName = user.itemName
+      user.pbRemoveItem(false)
+      battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", user.pbThis, itemName))
+    end
   }
 )
 
@@ -2554,7 +2617,11 @@ Battle::AbilityEffects::EndOfRoundGainItem.add(:PICKUP,
 # CertainSwitching handlers
 #===============================================================================
 
-# There aren't any!
+Battle::AbilityEffects::CertainSwitching.add(:RUNAWAY,
+  proc { |ability, switcher, battle|
+    next true
+  }
+)
 
 #===============================================================================
 # TrappingByTarget handlers
