@@ -183,8 +183,10 @@ class Battle::Move::RemoveTargetItem < Battle::Move
     return if !target.item || target.unlosableItem?(target.item)
     return if target.hasActiveAbility?(:STICKYHOLD) && !@battle.moldBreaker
     itemName = target.itemName
+    @effects[PBEffects::PickupItem] = target.item_id
     target.pbRemoveItem(false)
     @battle.pbDisplay(_INTL("{1} dropped its {2}!", target.pbThis, itemName))
+    @effects[PBEffects::PickupUse]  = @battle.nextPickupUse
   end
 end
 

@@ -1091,9 +1091,11 @@ Battle::AbilityEffects::ModifyMoveBaseType.add(:PUNKROCK,
 )
 
 Battle::AbilityEffects::ModifyMoveBaseType.add(:HEAVYMETAL,
-  next if type != :SOUND || !GameData::Type.exists?(:SOUND)
-  move.powerBoost = true
-  next :STEEL
+  proc { |ability, user, move, type|
+    next if type != :SOUND || !GameData::Type.exists?(:SOUND)
+    move.powerBoost = true
+    next :STEEL
+  }
 )
 
 Battle::AbilityEffects::ModifyMoveBaseType.add(:REFRIGERATE,
@@ -2088,13 +2090,17 @@ Battle::AbilityEffects::OnBeingHit.add(:KLUTZ,
     next if target.hasActiveAbility?(:STICKYHOLD) && !battle.moldBreaker
     if battle.pbRandom(100) >= 30 && !(!target.item || target.unlosableItem?(target.item))
       itemName = target.itemName
+      @effects[PBEffects::PickupItem] = target.item_id
       target.pbRemoveItem(false)
       battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", target.pbThis, itemName))
+      @effects[PBEffects::PickupUse]  = @battle.nextPickupUse
     end
     if battle.pbRandom(100) >= 20 && !(!user.item || user.unlosableItem?(user.item))
       itemName = user.itemName
+      @effects[PBEffects::PickupItem] = user.item_id
       user.pbRemoveItem(false)
       battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", user.pbThis, itemName))
+      @effects[PBEffects::PickupUse]  = @battle.nextPickupUse
     end
   }
 )
