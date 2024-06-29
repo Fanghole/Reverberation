@@ -238,6 +238,18 @@ class Battle::Move::CrashDamageIfFailsUnusableInGravity < Battle::Move
 end
 
 #===============================================================================
+# If attack misses, target shudders.
+# (Mega Kick, Mega Punch)
+#===============================================================================
+class Battle::Move::CloseCallShudders < Battle::Move
+
+  def pbNearMiss(target)
+    return if !target.takesIndirectDamage?
+    target.pbShudder(_INTL("{1} shudders at the thought of being hit by that!", target.pbThis))
+  end
+end
+
+#===============================================================================
 # Starts sunny weather. (Sunny Day)
 #===============================================================================
 class Battle::Move::StartSunWeather < Battle::Move::WeatherMove

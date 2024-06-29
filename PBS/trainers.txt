@@ -146,11 +146,14 @@ Pokemon = BLISSEY,50
     Moves = THUNDERWAVE, RUMBLE
     AbilityIndex = 1
     Shiny = yes
-Pokemon = SUNKERN,100
-    Moves = SPORE,CONFUSERAY,SCRATCH
+Pokemon = AIPOM,100
+    Moves = SCRATCH
+    AbilityIndex = 1
+    Item = FOCUSSASH
 Pokemon = ELECTRODE,50
     Moves = NUZZLE
     AbilityIndex = 0
+    Item = IRONBALL
 #-------------------------------
 [BEAUTY,Test Bitch,1]
 LoseText = Oops again!

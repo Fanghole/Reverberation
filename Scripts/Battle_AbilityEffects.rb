@@ -2088,19 +2088,20 @@ Battle::AbilityEffects::OnBeingHit.add(:KLUTZ,
     next if user.wild?   # Wild Pokémon can't knock off
     next if user.fainted?
     next if target.hasActiveAbility?(:STICKYHOLD) && !battle.moldBreaker
-    if battle.pbRandom(100) >= 30 && !(!target.item || target.unlosableItem?(target.item))
+    next if battle.moldBreaker
+    if battle.pbRandom(100) <= 30 && !(!target.item || target.unlosableItem?(target.item))
       itemName = target.itemName
-      @effects[PBEffects::PickupItem] = target.item_id
+      target.effects[PBEffects::PickupItem] = target.item_id
       target.pbRemoveItem(false)
       battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", target.pbThis, itemName))
-      @effects[PBEffects::PickupUse]  = @battle.nextPickupUse
+      target.effects[PBEffects::PickupUse]  = battle.nextPickupUse
     end
-    if battle.pbRandom(100) >= 20 && !(!user.item || user.unlosableItem?(user.item))
+    if battle.pbRandom(100) >= 80 && !(!user.item || user.unlosableItem?(user.item))
       itemName = user.itemName
-      @effects[PBEffects::PickupItem] = user.item_id
+      user.effects[PBEffects::PickupItem] = user.item_id
       user.pbRemoveItem(false)
       battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", user.pbThis, itemName))
-      @effects[PBEffects::PickupUse]  = @battle.nextPickupUse
+      user.effects[PBEffects::PickupUse]  = battle.nextPickupUse
     end
   }
 )
@@ -2138,15 +2139,19 @@ Battle::AbilityEffects::OnDealingHit.add(:KLUTZ,
     next if user.fainted?
     next if target.damageState.unaffected || target.damageState.substitute
     next if target.hasActiveAbility?(:STICKYHOLD) && !battle.moldBreaker
-    if battle.pbRandom(100) >= 30 && !(!target.item || target.unlosableItem?(target.item))
+    if battle.pbRandom(100) <= 30 && !(!target.item || target.unlosableItem?(target.item))
       itemName = target.itemName
+      target.effects[PBEffects::PickupItem] = user.item_id
       target.pbRemoveItem(false)
       battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", target.pbThis, itemName))
+      target.effects[PBEffects::PickupUse]  = battle.nextPickupUse
     end
-    if battle.pbRandom(100) >= 20 && !(!user.item || user.unlosableItem?(user.item))
+    if battle.pbRandom(100) >= 80 && !(!user.item || user.unlosableItem?(user.item))
       itemName = user.itemName
+      user.effects[PBEffects::PickupItem] = user.item_id
       user.pbRemoveItem(false)
       battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", user.pbThis, itemName))
+      user.effects[PBEffects::PickupUse]  = battle.nextPickupUse
     end
   }
 )

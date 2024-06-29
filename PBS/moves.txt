@@ -4748,7 +4748,7 @@ Power = 120
 Accuracy = 75
 TotalPP = 5
 Target = NearOther
-FunctionCode = None
+FunctionCode = CloseCallShudders
 Flags = Contact,CanProtect,CanMirrorMove
 Description = The target is attacked by a kick launched with muscle-packed power.
 #-------------------------------398
@@ -4916,13 +4916,13 @@ Description = The user bites hard on the target with its sharp front fangs. It m
 Name = Mega Punch
 Type = NORMAL
 Category = Physical
-Power = 80
+Power = 85
 Accuracy = 85
 TotalPP = 20
 Target = NearOther
 FunctionCode = None
 Flags = Contact,CanProtect,CanMirrorMove,Punching
-Description = The target is slugged by a punch thrown with muscle-packed power.
+Description = The target is slugged by a punch. The raw power is scary.
 #-------------------------------412
 [RAZORWIND]
 Name = Razor Wind

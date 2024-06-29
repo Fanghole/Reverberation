@@ -606,6 +606,7 @@ class Battle::Battler
           next if !b.damageState.missed || b.damageState.magicCoat
           b.effects[PBEffects::StayAsleep] = false
           pbMissMessage(move, user, b)
+          move.pbNearMiss(b)
           if user.itemActive?
             Battle::ItemEffects.triggerOnMissingTarget(user.item, user, b, move, hitNum, @battle)
           end
