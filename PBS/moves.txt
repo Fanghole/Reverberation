@@ -8,7 +8,7 @@ Power = 120
 Accuracy = 85
 TotalPP = 10
 Target = NearOther
-FunctionCode = None
+FunctionCode = CloseCallShudders
 Flags = Contact,CanProtect,CanMirrorMove
 Description = Using its tough and impressive horn, the user rams into the target with no letup.
 #-------------------------------2
@@ -4920,7 +4920,7 @@ Power = 85
 Accuracy = 85
 TotalPP = 20
 Target = NearOther
-FunctionCode = None
+FunctionCode = CloseCallShudders
 Flags = Contact,CanProtect,CanMirrorMove,Punching
 Description = The target is slugged by a punch. The raw power is scary.
 #-------------------------------412

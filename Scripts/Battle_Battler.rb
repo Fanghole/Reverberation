@@ -346,7 +346,7 @@ class Battle::Battler
   #       is active. The ability Klutz affects whether a Pokémon's item is
   #       active, and the code for the two combined would cause an infinite loop
   #       (regardless of whether any Pokémon actually has either the ability or
-  #       the item - the code existing is enough to cause the loop).
+  #       the item - the code existing is enough to cause the loop). - Lol. Klutz doesn't do that anymore.
   def abilityActive?(ignore_fainted = false, check_ability = nil)
     return false if fainted? && !ignore_fainted
     return false if @effects[PBEffects::GastroAcid]

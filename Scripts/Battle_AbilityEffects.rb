@@ -2084,6 +2084,7 @@ Battle::AbilityEffects::OnBeingHit.add(:WEAKARMOR,
 
 Battle::AbilityEffects::OnBeingHit.add(:KLUTZ,
   proc { |ability, user, target, move, battle|
+    next if !move.contactMove?
     next if !move.physicalMove?
     next if user.wild?   # Wild Pokémon can't knock off
     next if user.fainted?
@@ -2134,6 +2135,7 @@ Battle::AbilityEffects::OnDealingHit.add(:POISONTOUCH,
 
 Battle::AbilityEffects::OnDealingHit.add(:KLUTZ,
   proc { |ability, user, target, move, battle|
+    next if !move.contactMove?
     next if !move.physicalMove?
     next if user.wild?   # Wild Pokémon can't knock off
     next if user.fainted?
