@@ -624,6 +624,7 @@ class Battle::Battler
   # Flinching
   #=============================================================================
   def pbFlinch(_user = nil)
+    return if fainted?
     @battle.pbDisplay(_INTL("{1}'s Normal typing means it won't flinch!", pbThis)) if pbHasType?(:NORMAL)
     return if (hasActiveAbility?(:INNERFOCUS) && !@battle.moldBreaker) || pbHasType?(:NORMAL)
     @effects[PBEffects::Flinch] = true

@@ -1355,12 +1355,8 @@ Battle::AbilityEffects::DamageCalcFromUser.add(:RECKLESS,
 
 Battle::AbilityEffects::DamageCalcFromUser.add(:RIVALRY,
   proc { |ability, user, target, move, mults, power, type|
-    if user.gender != 2 && target.gender != 2
-      if user.gender == target.gender
-        mults[:power_multiplier] *= 1.25
-      else
-        mults[:power_multiplier] *= 0.75
-      end
+    if user.gender == target.gender
+      mults[:power_multiplier] *= 1.30
     end
   }
 )
@@ -2087,6 +2083,7 @@ Battle::AbilityEffects::OnBeingHit.add(:KLUTZ,
     next if !move.contactMove?
     next if !move.physicalMove?
     next if user.wild?   # Wild Pokémon can't knock off
+    next if user.effects[PBEffects::Substitute] > 0 || target.damageState.substitute
     next if user.fainted?
     next if target.hasActiveAbility?(:STICKYHOLD) && !battle.moldBreaker
     next if battle.moldBreaker
@@ -2155,6 +2152,37 @@ Battle::AbilityEffects::OnDealingHit.add(:KLUTZ,
       battle.pbDisplay(_INTL("Oops! {1} dropped its {2}!", user.pbThis, itemName))
       user.effects[PBEffects::PickupUse]  = battle.nextPickupUse
     end
+  }
+)
+
+Battle::AbilityEffects::OnDealingHit.add(:PICKPOCKET,
+  proc { |ability, user, target, move, battle|
+    next if target.wild?
+    next if !move.contactMove?
+    next if target.damageState.unaffected || target.damageState.substitute
+    next if user.item || !target.item
+    next if user.unlosableItem?(user.item) || target.unlosableItem?(user.item)
+    battle.pbShowAbilitySplash(user)
+    if target.hasActiveAbility?(:STICKYHOLD)
+      battle.pbShowAbilitySplash(user) if user.opposes?(target)
+      if Battle::Scene::USE_ABILITY_SPLASH
+        battle.pbDisplay(_INTL("{1}'s item cannot be stolen!", target.pbThis))
+      end
+      battle.pbHideAbilitySplash(target) if target.opposes?(target)
+      battle.pbHideAbilitySplash(user)
+      next
+    end
+    user.item = target.item
+    target.item = nil
+    target.effects[PBEffects::Unburden] = true if target.hasActiveAbility?(:UNBURDEN)
+    if battle.wildBattle? && !user.initialItem && user.item == target.initialItem
+      user.setInitialItem(user.item)
+      target.setInitialItem(nil)
+    end
+    battle.pbDisplay(_INTL("{1} pickpocketed {2}'s {3}!", user.pbThis,
+      target.pbThis(true), user.itemName))
+    battle.pbHideAbilitySplash(user)
+    user.pbHeldItemTriggerCheck
   }
 )
 
@@ -2290,9 +2318,8 @@ Battle::AbilityEffects::AfterMoveUseFromTarget.add(:PICKPOCKET,
   proc { |ability, target, user, move, switched_battlers, battle|
     # NOTE: According to Bulbapedia, this can still trigger to steal the user's
     #       item even if it was switched out by a Red Card. That doesn't make
-    #       sense, so this code doesn't do it.
+    #       sense, so this code doesn't do it. - I think it's funny. Keeping switch yoink.
     next if target.wild?
-    next if switched_battlers.include?(user.index)   # User was switched out
     next if !move.contactMove?
     next if user.effects[PBEffects::Substitute] > 0 || target.damageState.substitute
     next if target.item || !user.item
