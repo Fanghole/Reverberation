@@ -1070,3 +1070,7 @@ Description = Combines Unnerve and Chilling Neigh Abilities.
 [ASONEGRIMNEIGH]
 Name = As One
 Description = Combines Unnerve and Grim Neigh Abilities.
+#-------------------------------
+[MENACING]
+Name = Menacing
+Description = Foe's shudder at this Pokémon's plans.

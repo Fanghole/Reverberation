@@ -661,8 +661,10 @@ class Battle::Move::AttackTwoTurnsLater < Battle::Move
     effects[PBEffects::FutureSightUserPartyIndex] = user.pokemonIndex
     if @id == :DOOMDESIRE
       @battle.pbDisplay(_INTL("{1} chose Doom Desire as its destiny!", user.pbThis))
+      target.pbShudder if user.hasActiveAbility?(:MENACING)
     else
       @battle.pbDisplay(_INTL("{1} foresaw an attack!", user.pbThis))
+      target.pbShudder if user.hasActiveAbility?(:MENACING)
     end
   end
 

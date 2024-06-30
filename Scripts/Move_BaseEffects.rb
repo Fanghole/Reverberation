@@ -379,6 +379,8 @@ class Battle::Move::TwoTurnMove < Battle::Move
   def pbChargingTurnEffect(user, target)
     # Skull Bash/Sky Drop are the only two-turn moves with an effect here, and
     # the latter just records the target is being Sky Dropped
+    # That's not true anymore ^^
+    target.pbShudder if user.hasActiveAbility?(:MENACING)
   end
 
   def pbAttackingTurnEffect(user, target); end

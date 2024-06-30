@@ -333,6 +333,7 @@ class Battle::Move::TwoTurnAttackChargeRaiseUserDefense1 < Battle::Move::TwoTurn
   end
 
   def pbChargingTurnEffect(user, target)
+    super
     if user.pbCanRaiseStatStage?(@statUp[0], user, self)
       user.pbRaiseStatStage(@statUp[0], @statUp[1], user)
     end
@@ -356,6 +357,7 @@ class Battle::Move::TwoTurnAttackChargeRaiseUserSpAtk1 < Battle::Move::TwoTurnMo
   end
 
   def pbChargingTurnEffect(user, target)
+    super
     if user.pbCanRaiseStatStage?(@statUp[0], user, self)
       user.pbRaiseStatStage(@statUp[0], @statUp[1], user)
     end
@@ -469,6 +471,7 @@ class Battle::Move::TwoTurnAttackInvulnerableInSkyTargetCannotAct < Battle::Move
   end
 
   def pbChargingTurnEffect(user, target)
+    super
     target.effects[PBEffects::SkyDrop] = user.index
   end
 
