@@ -639,10 +639,10 @@ class Battle::Battler
     @effects[PBEffects::Shudder] = true
   end
 
-  def pbContinueShudder
-    return if fainted?
-    @battle.pbDisplay(_INTL("{1} continues to shudder.", pbThis))
-  end
+  # def pbContinueShudder
+  #   return if fainted?
+  #   @battle.pbDisplay(_INTL("{1} continues to shudder.", pbThis))
+  # end
 
   def pbStopShudder
     @effects[PBEffects::Shudder] = false

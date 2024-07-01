@@ -38,13 +38,13 @@ class Battle::Move::DeepSleepTarget < Battle::Move
   def pbEffectAgainstTarget(user, target)
     return if damagingMove?
     @deep = true
-    target.pbSleep(_INTL("{1} lulls {2} into a deep sleep", user.pbThis, target.pbThis), @deep)
+    target.pbSleep(_INTL("{1} lulls {2} into a deep sleep.", user.pbThis, target.pbThis), @deep)
   end
 
   def pbAdditionalEffect(user, target)
     return if target.damageState.substitute
     @deep = true
-    target.pbSleep(_INTL("{1} lulls {2} into a deep sleep", user.pbThis, target.pbThis), @deep) if target.pbCanSleep?(user, false, self)
+    target.pbSleep(_INTL("{1} lulls {2} into a deep sleep.", user.pbThis, target.pbThis), @deep) if target.pbCanSleep?(user, false, self)
   end
 end
 
@@ -244,7 +244,7 @@ end
 #===============================================================================
 class Battle::Move::LowerAccuracyFlinchHitsObscuredTarget < Battle::Move::LowerTargetAccuracy1
   def flinchingMove?; return true; end
-  def hitsObscuredTargets?; return true; End
+  def hitsObscuredTargets?; return true; end
   
   def pbEffectAgainstTarget(user, target)
     super
