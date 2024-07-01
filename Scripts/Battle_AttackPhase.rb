@@ -46,6 +46,31 @@ class Battle
     @switching = false
   end
 
+  def pbSkulk(idxSwitcher)
+    @switching = true
+    pbPriority.each do |b|
+      next if b.fainted? || !b.opposes?(idxSwitcher)   # Shouldn't hit an ally
+      next if b.movedThisRound? || !pbChoseMoveFunctionCode?(b.index, "TwoTurnAttackOrPursuit")
+      # Check whether Skulk can be used
+      next if !b.effects[PBEffects::TwoTurnAttack]
+      next unless pbMoveCanTarget?(b.index, idxSwitcher, @choices[b.index][2].pbTarget(b))
+      next unless pbCanChooseMove?(b.index, @choices[b.index][1], false)
+      next if b.status == :SLEEP
+      next if b.effects[PBEffects::SkyDrop] >= 0
+      next if b.hasActiveAbility?(:TRUANT) && b.effects[PBEffects::Truant]
+      # Mega Evolve
+      if !b.wild?
+        owner = pbGetOwnerIndexFromBattlerIndex(b.index)
+        pbMegaEvolve(b.index) if @megaEvolution[b.idxOwnSide][owner] == b.index
+      end
+      # Use Skulk
+      @choices[b.index][3] = idxSwitcher   # Change Skulk's target
+      b.pbProcessTurn(@choices[b.index], false)
+      break if @decision > 0 || @battlers[idxSwitcher].fainted?
+    end
+    @switching = false
+  end
+
   def pbAttackPhaseSwitch
     pbPriority.each do |b|
       next unless @choices[b.index][0] == :SwitchOut && !b.fainted?
@@ -54,8 +79,9 @@ class Battle
       @lastMoveUser = b.index
       # Switching message
       pbMessageOnRecall(b)
-      # Pursuit interrupts switching
+      # Pursuit and Skulk interrupt switching
       pbPursuit(b.index)
+      pbSkulk(b.index)
       return if @decision > 0
       # Switch Pokémon
       allBattlers.each do |b2|

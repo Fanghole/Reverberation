@@ -5932,9 +5932,9 @@ Category = Status
 Accuracy = 100
 TotalPP = 20
 Target = NearOther
-FunctionCode = LowerTargetAccuracy1
+FunctionCode = LowerAccuracyFlinchHitsObscuredTarget
 Flags = CanProtect,CanMirrorMove
-Description = The user flashes a light that cuts the target's accuracy. It can also be used to illuminate caves.
+Description = The user flashes a light that flinches and cuts the target's accuracy. It can also be used to illuminate caves.
 #-------------------------------498
 [FOCUSENERGY]
 Name = Focus Energy
@@ -8732,3 +8732,15 @@ TotalPP = 40
 Target = User
 FunctionCode = RaiseUserDefense1
 Description = The user withdraws its body into its hard shell, raising its Defense stat.
+#-------------------------------743
+[SKULK]
+Name = SKULK
+Type = DARK
+Category = Physical
+Power = 100
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = TwoTurnAttackOrPursuit
+Flags = Contact,CanProtect,CanMirrorMove
+Description = The user lurks in the darkness on the first turn ready to strike on the next.

@@ -240,6 +240,20 @@ class Battle::Move::ParalyzeFlinchTarget < Battle::Move
 end
 
 #===============================================================================
+# Flinches target and lowers their accuracy. Hits obscured targets (Skulk, Shadow Force, Phantom Force)
+#===============================================================================
+class Battle::Move::LowerAccuracyFlinchHitsObscuredTarget < Battle::Move::LowerTargetAccuracy1
+  def flinchingMove?; return true; end
+  def hitsObscuredTargets?; return true; End
+  
+  def pbEffectAgainstTarget(user, target)
+    super
+    target.pbFlinch(user)
+  end
+
+end
+
+#===============================================================================
 # Burns the target.
 #===============================================================================
 class Battle::Move::BurnTarget < Battle::Move

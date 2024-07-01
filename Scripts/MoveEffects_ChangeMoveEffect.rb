@@ -1100,6 +1100,7 @@ class Battle::Move::UseRandomMoveFromUserParty < Battle::Move
         "TwoTurnAttackInvulnerableInSkyTargetCannotAct",   # Sky Drop
         "AllBattlersLoseHalfHPUserSkipsNextTurn",          # Shadow Half
         "TwoTurnAttackRaiseUserSpAtkSpDefSpd2",            # Geomancy                  # Not listed on Bulbapedia
+        "TwoTurnAttackOrPursuit",
         # Target-switching moves
         "SwitchOutTargetStatusMove"                        # Roar, Whirlwind
       ]
@@ -1169,6 +1170,7 @@ class Battle::Move::UseRandomUserMoveIfAsleep < Battle::Move
       "TwoTurnAttackInvulnerableInSky",                  # Fly
       "TwoTurnAttackInvulnerableUnderground",            # Dig
       "TwoTurnAttackInvulnerableUnderwater",             # Dive
+      "TwoTurnAttackOrPursuit",                          # Skulk
       "TwoTurnAttackInvulnerableInSkyParalyzeTarget",    # Bounce
       "TwoTurnAttackInvulnerableRemoveProtections",      # Shadow Force/Phantom Force
       "TwoTurnAttackInvulnerableInSkyTargetCannotAct",   # Sky Drop

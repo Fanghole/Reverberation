@@ -550,8 +550,10 @@ class Battle::Battler
           miss = true if !move.hitsDiggingTargets?
         elsif target.inTwoTurnAttack?("TwoTurnAttackInvulnerableUnderwater")
           miss = true if !move.hitsDivingTargets?
+        elsif target.inTwoTurnAttack?("TwoTurnAttackOrPursuit")
+          miss = true if !move.hitsObscuredTargets?
         elsif target.inTwoTurnAttack?("TwoTurnAttackInvulnerableRemoveProtections")
-          miss = true
+          miss = true if !move.hitsObscuredTargets?
         end
       end
       if target.effects[PBEffects::SkyDrop] >= 0 &&

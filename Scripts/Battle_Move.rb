@@ -119,6 +119,7 @@ class Battle::Move
   def hitsFlyingTargets?;   return false; end
   def hitsDiggingTargets?;  return false; end
   def hitsDivingTargets?;   return false; end
+  def hitsObscuredTargets?; return false; end
   def ignoresReflect?;      return false; end   # For Brick Break
   def targetsPosition?;     return false; end   # For Future Sight/Doom Desire
   def cannotRedirect?;      return false; end   # For Snipe Shot

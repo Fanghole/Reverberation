@@ -341,6 +341,30 @@ class Battle::Move::TwoTurnAttackChargeRaiseUserDefense1 < Battle::Move::TwoTurn
 end
 
 #===============================================================================
+# Two turn attack. If the target tries to switch out, attack immediately instead.
+# (Skulk)
+#===============================================================================
+class Battle::Move::TwoTurnAttackOrPursuit < Battle::Move::TwoTurnMove
+  def initialize(battle, move)
+    super
+  end
+
+  def pbAccuracyCheck(user, target)
+    return true if @battle.switching
+    return super
+  end
+
+  def pbChargingTurnMessage(user, targets)
+    @battle.pbDisplay(_INTL("{1} blends into darkness!", user.pbThis))
+  end
+
+  def pbChargingTurnEffect(user, target)
+    super
+  end
+
+end
+
+#===============================================================================
 # Two-turn attack. On the first turn, increases the user's Special Attack by 1
 # stage. On the second turn, does damage. (Meteor Beam)
 #===============================================================================

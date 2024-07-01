@@ -151,7 +151,7 @@ Pokemon = WOBBUFFET,100
     AbilityIndex = 0
     Item = FOCUSSASH
 Pokemon = ELECTRODE,50
-    Moves = NUZZLE
+    Moves = SKULK
     AbilityIndex = 0
     Item = IRONBALL
 #-------------------------------
