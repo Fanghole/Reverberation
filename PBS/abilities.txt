@@ -154,7 +154,7 @@ Description = Contact with the Pokémon may poison the attacker.
 #-------------------------------
 [INNERFOCUS]
 Name = Inner Focus
-Description = The Pokémon is protected from flinching.
+Description = Can't be intimidated/flinch. Shuddering only doubles speed.
 #-------------------------------
 [MAGMAARMOR]
 Name = Magma Armor
@@ -412,7 +412,7 @@ Description = Prevents problems with status in sunny weather.
 #-------------------------------
 [KLUTZ]
 Name = Klutz
-Description = The Pokémon can't use any held items.
+Description = The Pokémon might cause held items to drop on contact.
 #-------------------------------
 [MOLDBREAKER]
 Name = Mold Breaker

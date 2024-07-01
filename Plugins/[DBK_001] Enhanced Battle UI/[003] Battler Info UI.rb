@@ -390,22 +390,22 @@ class Battle::Scene
     # Weather
     weather = battler.effectiveWeather
     if weather != :None
-      if weather == :Hail
-        name = GameData::BattleWeather.get(weather).name
-        desc = _INTL("Non-Ice types take damage each turn. Blizzard always hits.")
-        if defined?(Settings::HAIL_WEATHER_TYPE)
-          case Settings::HAIL_WEATHER_TYPE
-          when 1
-            name = _INTL("Snow")
-            desc = _INTL("Boosts Def of Ice types. Blizzard always hits.")
-          when 2
-            name = _INTL("Hailstorm")
-            desc = _INTL("Combined effects of both Hail and Snow.")
-          end
-        end
-      else
-        name = GameData::BattleWeather.get(weather).name
-      end
+    #  if weather == :Hail
+    #    name = GameData::BattleWeather.get(weather).name
+    #    desc = _INTL("Non-Ice types take damage each turn. Blizzard always hits.")
+    #    if defined?(Settings::HAIL_WEATHER_TYPE)
+    #      case Settings::HAIL_WEATHER_TYPE
+    #      when 1
+    #        name = _INTL("Snow")
+    #        desc = _INTL("Boosts Def of Ice types. Blizzard always hits.")
+    #      when 2
+    #        name = _INTL("Hailstorm")
+    #        desc = _INTL("Combined effects of both Hail and Snow.")
+    #      end
+    #    end
+    #  else
+      name = GameData::BattleWeather.get(weather).name
+    #  end
       tick = (weather == @battle.field.weather) ? @battle.field.weatherDuration : 0
       tick = (tick > 0) ? sprintf("%d/%d", tick, 5) : "--"
       case weather
@@ -413,7 +413,7 @@ class Battle::Scene
       when :HarshSun    then desc = _INTL("Boosts Fire moves and negates Water moves.")
       when :Rain        then desc = _INTL("Boosts Water moves and weakens Fire moves.")
       when :HeavyRain   then desc = _INTL("Boosts Water moves and negates Fire moves.")
-      when :Snow        then desc = _INTL("Boosts Def of Ice types. Blizzard always hits.")
+      when :Snow        then desc = _INTL("Boosts Def of Ice types. Reduces the speed of other types.")
       when :Sandstorm   then desc = _INTL("Boosts Rock type Sp. Def. Damages unless Rock/Ground/Steel.")
       when :StrongWinds then desc = _INTL("Flying types won't take super effective damage.")
       when :ShadowSky   then desc = _INTL("Boosts Shadow moves. Non-Shadow Pokémon damaged each turn.")
@@ -805,6 +805,10 @@ class Battle::Scene
               name = _INTL("Semi-Invulnerable")
               desc = _INTL("The Pokémon cannot be hit by most attacks.")
             end
+          #---------------------------------------------------------------------
+          when :Shudder
+            name = _INTL("Shuddering")
+            desc = _INTL("Until hit the Pokémon has x2 Speed but is guaranteed to be crit.")
           #---------------------------------------------------------------------
           else next
           end

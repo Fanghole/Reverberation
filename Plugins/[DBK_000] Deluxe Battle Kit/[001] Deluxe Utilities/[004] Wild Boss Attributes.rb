@@ -121,6 +121,8 @@ class Battle::Battler
       when :FROZEN    then msg = _INTL("{1} is completely immune to being frozen!", pbThis)
       when :FROSTBITE then msg = _INTL("{1} is completely immune to frostbite!", pbThis)
       when :DROWSY    then msg = _INTL("{1} is completely immune to becoming drowsy!", pbThis)
+      when :SHUDDER   then msg = _INTL("{1} is completely immune to shuddering!", pbThis)
+      when :EROSION   then msg = _INTL("{1} is completely immune to erosion!", pbThis)
       end
       @battle.pbDisplay(msg) if showMessages
       return false

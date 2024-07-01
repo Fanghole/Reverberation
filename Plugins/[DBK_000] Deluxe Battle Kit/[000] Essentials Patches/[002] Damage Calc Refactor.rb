@@ -407,6 +407,8 @@ class Battle::Move
   def pbIsCritical?(user, target)
     return false if target.pokemon.immunities.include?(:CRITICALHIT)
     return false if target.pbOwnSide.effects[PBEffects::LuckyChant] > 0
+    # Status effect modifies crittical hit rate (Shudder)
+    return true if target.effects[PBEffects::Shudder] && !target.hasActiveAbility?(:INNERFOCUS)
     c = 0
     if c >= 0 && user.abilityActive?
       c = Battle::AbilityEffects.triggerCriticalCalcFromUser(user.ability, user, target, c)

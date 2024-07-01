@@ -90,7 +90,7 @@ $DELUXE_PBEFFECTS = {
       :Trapping,
       :Uproar,
       :WeightChange,
-      :Substitute,
+      :Substitute
     ],
     :index => [
       :Attract,
@@ -140,7 +140,8 @@ $DELUXE_PBEFFECTS = {
       :Electrify,
       :ExtraType,
       :MagicCoat,
-      :Powder
+      :Powder,
+      :Shudder
     ],
   },
   #-----------------------------------------------------------------------------
