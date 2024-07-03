@@ -8734,7 +8734,7 @@ FunctionCode = RaiseUserDefense1
 Description = The user withdraws its body into its hard shell, raising its Defense stat.
 #-------------------------------743
 [SKULK]
-Name = SKULK
+Name = Skulk
 Type = DARK
 Category = Physical
 Power = 100
