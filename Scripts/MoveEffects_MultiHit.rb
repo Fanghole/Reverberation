@@ -362,11 +362,6 @@ class Battle::Move::TwoTurnAttackOrPursuit < Battle::Move::TwoTurnMove
     super
   end
 
-  def pbShowAnimation(id, user, targets, hitNum = 0, showAnimation = true)
-    showAnimation = false if @chargingTurn && !@damagingTurn   # Charging anim
-    super
-  end
-
 end
 
 #===============================================================================
