@@ -604,6 +604,7 @@ class Battle::Move::TargetUsesItsLastUsedMoveAgain < Battle::Move
       "AllBattlersLoseHalfHPUserSkipsNextTurn",          # Shadow Half
       "TwoTurnAttackRaiseUserSpAtkSpDefSpd2",            # Geomancy
       "TwoTurnAttackOrPursuit",                          # Skulk
+      "TwoTurnAttackParalyzeDoubles",                    # Static Charge
       # Moves that start focussing at the start of the round
       "FailsIfUserDamagedThisTurn",                      # Focus Punch
       "UsedAfterUserTakesPhysicalDamage",                # Shell Trap

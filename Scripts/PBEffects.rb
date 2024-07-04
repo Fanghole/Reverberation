@@ -122,6 +122,7 @@ module PBEffects
   Yawn                = 116
   Shudder             = 117
   StayAsleep          = 118   # Will not wake up to next instance of damage
+  StaticCharge        = 119
 
   #=============================================================================
   # These effects apply to a battler position

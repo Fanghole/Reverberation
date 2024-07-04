@@ -78,6 +78,14 @@ class Battle::Battler
         target.effects[PBEffects::MoveNext] = true
         target.effects[PBEffects::Quash]    = 0
       end
+      # Static Charge
+      if target.effects[PBEffects::StaticCharge]
+        PBDebug.log("[Lingering effect] #{target.pbThis}'s Static Charge")
+        if move.pbContactMove?(user) && user.affectedByContactEffect? &&
+           user.pbCanParalyze?(target, false, self) && @battle.pbRandom(100) <= 30
+          user.pbParalyze(target)
+        end
+      end
       # Grudge
       if target.effects[PBEffects::Grudge] && target.fainted?
         user.pbSetPP(move, 0)

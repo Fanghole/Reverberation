@@ -365,6 +365,42 @@ class Battle::Move::TwoTurnAttackOrPursuit < Battle::Move::TwoTurnMove
 end
 
 #===============================================================================
+# Two turn attack. If hit while charging 30% chance to paralyze. Doubles bp if hitting a paralyzed target.
+# (Static Charge)
+#===============================================================================
+class Battle::Move::TwoTurnAttackParalyzeDoubles < Battle::Move::TwoTurnMove
+  def initialize(battle, move)
+    super
+  end
+
+  def pbAccuracyCheck(user, target)
+    return true if @battle.switching
+    return super
+  end
+
+  def pbChargingTurnMessage(user, targets)
+    @battle.pbDisplay(_INTL("{1} has static building all around it!", user.pbThis))
+  end
+
+  def pbChargingTurnEffect(user, target)
+    super
+    user.effects[PBEffects::StaticCharge] = true
+  end
+  
+  def pbBaseDamage(baseDmg, user, target)
+    if target.status == :PARALYSIS
+      baseDmg *= 2
+    end
+    return baseDmg
+  end
+
+  def pbEffectAfterAllHits(user, target)
+    user.effects[PBEffects::StaticCharge] = false if @damagingTurn
+  end
+
+end
+
+#===============================================================================
 # Two-turn attack. On the first turn, increases the user's Special Attack by 1
 # stage. On the second turn, does damage. (Meteor Beam)
 #===============================================================================

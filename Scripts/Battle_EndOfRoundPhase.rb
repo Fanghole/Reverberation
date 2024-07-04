@@ -420,15 +420,15 @@ class Battle
   #=============================================================================
   # End Of Round end effects that apply to one side of the field - Deprecated
   #=============================================================================
-  # def pbEOREffectNotifications(priority)
-  #   priority.each do |battler|
-  #     next if battler.fainted?
-  #     # Shudder
-  #     if battler.effects[PBEffects::Shudder]
-  #       battler.pbContinueShudder
-  #     end
-  #   end
-  # end
+  def pbEOREffectNotifications(priority)
+    priority.each do |battler|
+      next if battler.fainted?
+      # Shudder
+      if battler.effects[PBEffects::Shudder]
+        battler.pbContinueShudder
+      end
+    end
+  end
 
   #=============================================================================
   # End Of Round end effects that apply to one side of the field
@@ -716,8 +716,8 @@ class Battle
       pbGainExp
       return
     end
-    # Do other end of round effect notifications - Deprecated
-    # pbEOREffectNotifications(priority)
+    # Do other end of round effect notifications
+    pbEOREffectNotifications(priority)
     # Effects that apply to a side that wear off after a number of rounds
     2.times { |side| pbEOREndSideEffects(side, priority) }
     # Effects that apply to the whole field that wear off after a number of rounds

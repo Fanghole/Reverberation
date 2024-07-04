@@ -637,12 +637,13 @@ class Battle::Battler
     msg = _INTL("{1} shuddered!", pbThis) if nil_or_empty?(msg)
     @battle.pbDisplay(msg)
     @effects[PBEffects::Shudder] = true
+    @battle.pbCommonAnimation("Shudder", self)
   end
 
-  # def pbContinueShudder
-  #   return if fainted?
-  #   @battle.pbDisplay(_INTL("{1} continues to shudder.", pbThis))
-  # end
+  def pbContinueShudder
+    return if fainted?
+    @battle.pbCommonAnimation("Shudder", self)
+  end
 
   def pbStopShudder
     @effects[PBEffects::Shudder] = false

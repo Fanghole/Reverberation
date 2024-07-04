@@ -8744,3 +8744,15 @@ Target = NearOther
 FunctionCode = TwoTurnAttackOrPursuit
 Flags = Contact,CanProtect,CanMirrorMove
 Description = The user lurks in the darkness on the first turn ready to strike on the next.
+#-------------------------------744
+[STATICCHARGE]
+Name = Static Charge
+Type = ELECTRIC
+Category = Physical
+Power = 85
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = TwoTurnAttackParalyzeDoubles
+Flags = Contact,CanProtect,CanMirrorMove
+Description = Builds up static then charges on the next turn, doubling damage if the target is paralyzed. 
