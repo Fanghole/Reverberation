@@ -297,6 +297,13 @@ class Battle
         pbDisplay(_INTL("{1} is afflicted by the curse!", battler.pbThis))
       end
     end
+    # Gong
+    priority.each do |battler|
+      next if battler.effects[PBEffects::Gong] == 0 || !battler.takesIndirectDamage?
+      battler.pbTakeEffectDamage(battler.totalhp / 16) do |hp_lost|
+        pbDisplay(_INTL("{1}'s body won't stop vibrating!", battler.pbThis))
+      end
+    end
   end
 
   #=============================================================================

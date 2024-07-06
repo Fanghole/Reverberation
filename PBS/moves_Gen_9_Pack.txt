@@ -809,16 +809,16 @@ Description = Clears hazards and substitutes from the field. This also boosts th
 #-------------------------------
 [TORCHSONG]
 Name = Torch Song
-Type = FIRE
+Type = SOUND
 Category = Special
 Power = 80
 Accuracy = 100
 TotalPP = 10
 Target = NearOther
-FunctionCode = RaiseUserSpAtk1
+FunctionCode = EffectivenessIncludesSoundType
 Flags = Sound,CanProtect,CanMirrorMove
 EffectChance = 100
-Description = The user blows out raging flames as if singing a song. This also boosts the user’s Sp. Atk stat.
+Description = The user blows out raging flames as if singing a song. This also acts like Sound-type.
 #-------------------------------
 [TRAILBLAZE]
 Name = Trailblaze
@@ -1054,7 +1054,7 @@ Description = The user raises its allies’ critical hit ratio with a draconic c
 #-------------------------------
 [ALLURINGVOICE]
 Name = Alluring Voice
-Type = FAIRY
+Type = SOUND
 Category = Special
 Power = 80
 Accuracy = 100
@@ -1098,9 +1098,9 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = DisableTargetHealingMoves2Turns
-Flags = Sound,CanProtect,CanMirrorMove
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
-Description = Attacks the target with unpleasant sound waves. Prevents the target from healing for two turns.
+Description = Overwhelm an opponent's thoughts. Prevents the target from healing for two turns.
 #-------------------------------
 [UPPERHAND]
 Name = Upper Hand

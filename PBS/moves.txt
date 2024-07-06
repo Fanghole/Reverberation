@@ -26,16 +26,15 @@ Description = The user calls out its underlings to pummel the target. Critical h
 #-------------------------------
 [BUGBUZZ]
 Name = Bug Buzz
-Type = SOUND
+Type = BUG
 Category = Special
 Power = 90
 Accuracy = 100
 TotalPP = 10
 Target = NearOther
-FunctionCode = LowerTargetSpDef1
+FunctionCode = EffectivenessIncludesSoundType
 Flags = CanProtect,CanMirrorMove,Sound
-EffectChance = 10
-Description = The user vibrates its wings to generate a sound wave. It may also lower the target's Sp. Def stat.
+Description = The user vibrates its wings to generate a sound wave. Also acts like a Sound-type move.
 #-------------------------------
 [FIRSTIMPRESSION]
 Name = First Impression
@@ -1260,13 +1259,13 @@ Description = A flare of electricity is loosed to strike the area around the use
 #-------------------------------
 [OVERDRIVE]
 Name = Overdrive
-Type = SOUND
+Type = ELECTRIC
 Category = Special
 Power = 80
 Accuracy = 100
 TotalPP = 10
 Target = AllNearFoes
-FunctionCode = None
+FunctionCode = EffectivenessIncludesSoundType
 Flags = CanProtect,CanMirrorMove,Sound,CannotMetronome
 Description = The user attacks all foes by twanging a guitar or bass guitar, causing a huge echo and strong vibration.
 #-------------------------------
@@ -3588,10 +3587,10 @@ Power = 80
 Accuracy = 100
 TotalPP = 10
 Target = NearOther
-FunctionCode = LowerTargetSpeed1
-Flags = CanProtect,CanMirrorMove,CannotMetronome
+FunctionCode = EffectivenessIncludesSoundType
+Flags = CanProtect,CanMirrorMove,CannotMetronome,Sound
 EffectChance = 100
-Description = The user plays its drum, controlling roots to attack. This also lowers the target's Speed stat.
+Description = The user plays its drum, controlling roots to attack. Also acts like Sound-type.
 #-------------------------------
 [GRASSPLEDGE]
 Name = Grass Pledge
@@ -3869,14 +3868,15 @@ Description = The user puts a forest curse on the target. The target is now Gras
 #-------------------------------
 [GRASSWHISTLE]
 Name = Grass Whistle
-Type = SOUND
-Category = Status
-Accuracy = 55
-TotalPP = 15
+Type = GRASS
+Category = Special
+Power = 90
+Accuracy = 100
+TotalPP = 10
 Target = NearOther
-FunctionCode = SleepTarget
+FunctionCode = EffectivenessIncludesSoundType
 Flags = CanProtect,CanMirrorMove,Sound
-Description = The user plays a pleasant melody that lulls the target into a deep sleep.
+Description = The user plays a shrieking melody using grass. Also acts like a Sound-type move.
 #-------------------------------
 [GRASSYTERRAIN]
 Name = Grassy Terrain
@@ -5617,15 +5617,15 @@ Description = A full-power attack that grows more powerful the more the user lik
 #-------------------------------
 [SONICBOOM]
 Name = Sonic Boom
-Type = NORMAL
+Type = SOUND
 Category = Special
-Power = 1
+Power = 50
 Accuracy = 90
 TotalPP = 20
 Target = NearOther
-FunctionCode = FixedDamage20
-Flags = CanProtect,CanMirrorMove
-Description = The target is hit with a destructive shock wave that always inflicts 20 HP damage.
+Priority = 2
+Flags = CanProtect,CanMirrorMove,Sound
+Description = The target is hit with a destructive shock wave. Goes first.
 #-------------------------------
 [SPITUP]
 Name = Spit Up
@@ -8259,14 +8259,15 @@ Description = Protects itself from damage. It also harshly lowers the Attack of 
 #-------------------------------
 [METALSOUND]
 Name = Metal Sound
-Type = SOUND
-Category = Status
-Accuracy = 85
-TotalPP = 40
+Type = STEEL
+Category = Special
+Power = 90
+Accuracy = 100
+TotalPP = 10
 Target = NearOther
-FunctionCode = LowerTargetSpDef2
+FunctionCode = EffectivenessIncludesSoundType
 Flags = CanProtect,CanMirrorMove,Sound
-Description = A horrible sound like scraping metal harshly reduces the target's Sp. Def stat.
+Description = A horrible sound like scraping metal. Also acts like a Sound-type move.
 #-------------------------------
 [SHIFTGEAR]
 Name = Shift Gear
@@ -8758,3 +8759,16 @@ Target = NearOther
 FunctionCode = TwoTurnAttackParalyzeDoubles
 Flags = Contact,CanProtect,CanMirrorMove
 Description = Builds up static then charges on the next turn, doubling damage if the target is paralyzed. 
+#-------------------------------
+[GONG]
+Name = Gong
+Type = SOUND
+Category = Physical
+Power = 60
+Accuracy = 90
+TotalPP = 20
+Target = NearOther
+FunctionCode = GongTarget
+Flags = Contact,CanProtect,CanMirrorMove,Sound
+EffectChance = 20
+Description = Slams the target, causing reverberations that last 2-5 turns. 

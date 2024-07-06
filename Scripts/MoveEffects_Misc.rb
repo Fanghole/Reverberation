@@ -141,7 +141,7 @@ end
 
 #===============================================================================
 # Fails if the target is not holding an item, or if the target is affected by
-# Magic Room/Klutz. (Poltergeist)
+# Magic Room. (Poltergeist)
 #===============================================================================
 class Battle::Move::FailsIfTargetHasNoItem < Battle::Move
   def pbFailsAgainstTarget?(user, target, show_message)
@@ -619,6 +619,18 @@ class Battle::Move::RemoveUserBindingAndEntryHazards < Battle::Move::StatUpMove
 
   def pbAdditionalEffect(user, target)
     super if Settings::MECHANICS_GENERATION >= 8
+  end
+end
+
+#===============================================================================
+# Applies Gong
+#===============================================================================
+class Battle::Move::GongTarget < Battle::Move
+  def pbEffectAgainstTarget(user, target)
+    return if target.fainted? || target.damageState.substitute
+    return if target.effects[PBEffects::Gong] > 0
+    target.effects[PBEffects::Gong] = 2 + @battle.pbRandom(3)
+    @battle.pbDisplay(_INTL("{1}'s body started violently vibrating!", target.pbThis))
   end
 end
 

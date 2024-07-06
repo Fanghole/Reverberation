@@ -110,6 +110,7 @@ class Battle::Battler
       @effects[PBEffects::AquaRing]          = false
       @effects[PBEffects::Confusion]         = 0
       @effects[PBEffects::Curse]             = false
+      @effects[PBEffects::Gong]              = 0
       @effects[PBEffects::Embargo]           = 0
       @effects[PBEffects::FocusEnergy]       = 0
       @effects[PBEffects::GastroAcid]        = false

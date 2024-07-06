@@ -1105,6 +1105,20 @@ class Battle::Move::EffectivenessIncludesFlyingType < Battle::Move
 end
 
 #===============================================================================
+# Type effectiveness is multiplied by the Sound-type's effectiveness against
+# the target. (Bug Buzz, Metal Sound, Grass Whistle)
+#===============================================================================
+class Battle::Move::EffectivenessIncludesSoundType < Battle::Move
+  def pbCalcTypeModSingle(moveType, defType, user, target)
+    ret = super
+    if GameData::Type.exists?(:SOUND)
+      ret *= Effectiveness.calculate(:SOUND, defType)
+    end
+    return ret
+  end
+end
+
+#===============================================================================
 # Poisons the target. This move becomes physical or special, whichever will deal
 # more damage (only considers stats, stat stages and Wonder Room). Makes contact
 # if it is a physical move. Has a different animation depending on the move's

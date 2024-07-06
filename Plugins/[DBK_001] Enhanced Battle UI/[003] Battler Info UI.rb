@@ -487,6 +487,10 @@ class Battle::Scene
           when :Curse
             name = GameData::Move.get(:CURSE).name
             desc = _INTL("The Pokémon takes damage at the end of each turn.")
+            #---------------------------------------------------------------------
+          when :Gong
+             name = GameData::Move.get(:GONG).name
+             desc = _INTL("The Pokémon takes damage at the end of each turn.")
           #---------------------------------------------------------------------
           when :SaltCure
             name = GameData::Move.get(:SALTCURE).name
@@ -540,6 +544,10 @@ class Battle::Scene
             name = GameData::Move.get(:STOCKPILE).name
             tick = sprintf("+%d", value)
             desc = _INTL("Stockpiling increases the Pokémon's defensive stats.")
+          #---------------------------------------------------------------------
+          when :StaticCharge
+            name = GameData::Move.get(:STATICCHARGE).name
+            desc = _INTL("Static build up may paralyze foes on contact while charging.")
           #---------------------------------------------------------------------
           when :Spikes
             name = GameData::Move.get(:SPIKES).name

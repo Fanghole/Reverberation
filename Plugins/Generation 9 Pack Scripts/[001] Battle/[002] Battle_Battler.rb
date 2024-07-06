@@ -263,7 +263,6 @@ class Battle::Battler
     return false if @effects[PBEffects::Embargo] > 0
     return false if @battle.field.effects[PBEffects::MagicRoom] > 0
     return false if @battle.corrosiveGas[@index % 2][@pokemonIndex]
-    return false if check_ability == :KLUTZ || self.ability == :KLUTZ
     return true
   end
   
