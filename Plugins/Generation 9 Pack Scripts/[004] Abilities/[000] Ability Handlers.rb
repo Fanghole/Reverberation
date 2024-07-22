@@ -25,10 +25,6 @@ module Battle::AbilityEffects
     end
   end
 
-  def self.triggerOnTypeChange(ability, battler, type)
-    OnTypeChange.trigger(ability, battler, type)
-  end
-
   def self.triggerOnOpposingStatGain(ability, battler, battle, statUps)
     OnOpposingStatGain.trigger(ability, battler, battle, statUps)
   end

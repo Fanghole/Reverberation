@@ -312,7 +312,7 @@ class Battle::Move
     when :Hail
       if Settings::HAIL_WEATHER_TYPE > 0 && target.pbHasType?(:ICE) && 
          (physicalMove? || @function_code == "UseTargetDefenseInsteadOfTargetSpDef")
-        multipliers[:defense_multiplier] *= 1.5
+        multipliers[:defense_multiplier] *= 1.25
       end
     end
     # Drowsy

@@ -642,6 +642,17 @@ Weight = 57.5
 Pokedex = It readies itself to face its enemies by focusing its mental energies. Its fighting style can be summed up in a single word: heartless.
 Generation = 6
 #-------------------------------
+[GRENINJA,1]
+FormName = Mega Greninja
+MegaStone = GRENINJITE
+BaseStats = 72,145,67,132,153,71
+Abilities = TECHNICIAN
+HiddenAbilities = TECHNICIAN
+Height = 1.3
+Weight = 57.5
+Pokedex = It forms a strong bond with it's trainer in the middle of the battle, synchronizing their energies, unleashing it's full potential.
+Generation = 6
+#-------------------------------
 [ABOMASNOW,1]
 FormName = Mega Abomasnow
 MegaStone = ABOMASITE

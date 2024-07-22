@@ -1238,6 +1238,12 @@ class Battle::Move::UseTargetSpDefInsteadOfTargetDefense < Battle::Move
   def pbGetDefenseStats(user, target)
     return target.spdef, target.stages[:SPECIAL_DEFENSE] + Battle::Battler::STAT_STAGE_MAXIMUM
   end
+
+  #--May move this out later. This is specific to Thunderclap
+  def pbAdditionalEffect(user, target)
+    return if target.damageState.substitute
+    target.pbShudder
+  end
 end
 
 #===============================================================================
@@ -1300,6 +1306,19 @@ end
 # This move's type is the same as the user's first type. (Revelation Dance)
 #===============================================================================
 class Battle::Move::TypeIsUserFirstType < Battle::Move
+  def initialize(battle, move)
+    super
+    @calcCategory = 1
+  end
+
+  def physicalMove?(thisType = nil); return (@calcCategory == 0); end
+  def specialMove?(thisType = nil);  return (@calcCategory == 1); end
+  
+  def pbOnStartUse(user, targets)
+    realAtk, realSpAtk = user.getOffensiveStats
+    @calcCategory = (realAtk > realSpAtk) ? 0 : 1
+  end
+
   def pbBaseType(user)
     userTypes = user.pbTypes(true)
     return userTypes[0] || @type

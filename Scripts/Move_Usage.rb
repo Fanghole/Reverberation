@@ -339,7 +339,6 @@ class Battle::Move
       end
       @battle.pbHideAbilitySplash(target)
       target.pbChangeForm(1, _INTL("{1}'s disguise was busted!", target.pbThis))
-      target.pbReduceHP(target.totalhp / 8, false) if Settings::MECHANICS_GENERATION >= 8
     elsif target.damageState.iceFace
       @battle.pbShowAbilitySplash(target)
       if !Battle::Scene::USE_ABILITY_SPLASH

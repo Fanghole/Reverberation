@@ -925,3 +925,24 @@ end
 #-------------------------------------------------------------------------------
 class Battle::Move::StarmobileConfuseTarget < Battle::Move::ConfuseTarget
 end
+
+################################################################################
+# 
+# Be me: Realize I can just update the plugin.
+# 
+################################################################################
+
+#===============================================================================
+# Burning Lands
+#===============================================================================
+# Starts the Wildfire effect on the opposing side for 4 turns.
+#-------------------------------------------------------------------------------
+class Battle::Move::StartWildfireOnFoeSide < Battle::Move
+  def pbEffectAfterAllHits(user, target)
+    return if !super
+    return if @battle.pbAllFainted?(target.idxOwnSide)
+    return if user.pbOpposingSide.effects[PBEffects::Wildfire] > 0
+    user.pbOpposingSide.effects[PBEffects::Wildfire] = 4
+    @battle.pbDisplay(_INTL("{1} were surrounded by fire!", user.pbOpposingTeam))
+  end
+end

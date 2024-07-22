@@ -995,15 +995,16 @@ Description = Protects the user from attacks. Also burns any attacker that makes
 #-------------------------------
 [THUNDERCLAP]
 Name = Thunderclap
-Type = ELECTRIC
-Category = Special
-Power = 70
-Accuracy = 100
+Type = SOUND
+Category = Physical
+Power = 120
+Accuracy = 70
 TotalPP = 5
-Target = NearOther
+Target = AllNearFoes
 Priority = 1
-FunctionCode = FailsIfTargetActed
-Flags = CanProtect,CanMirrorMove
+FunctionCode = UseTargetSpDefInsteadOfTargetDefense
+Flags = CanProtect,CanMirrorMove,Sound
+EffectChance = 30
 Description = This move enables the user to attack first. It fails if the target is not readying an attack, however.
 #-------------------------------
 [MIGHTYCLEAVE]

@@ -4814,7 +4814,7 @@ TotalPP = 15
 Target = NearOther
 FunctionCode = TypeIsUserFirstType
 Flags = CanProtect,CanMirrorMove,Dance
-Description = The user attacks the target by dancing very hard. The user's type determines the type of this move.
+Description = The user attacks the target by dancing very hard. The user's type determines the type of this move. Special or Physical.
 #-------------------------------
 [ROCKCLIMB]
 Name = Rock Climb
@@ -8734,7 +8734,7 @@ TotalPP = 10
 Target = NearOther
 FunctionCode = ErodeTarget
 Flags = Sound,CanProtect,CanMirrorMove
-Description = The user withdraws its body into its hard shell, raising its Defense stat.
+Description = The user emits a low frequency sound that causes erosion.
 #-------------------------------
 [SKULK]
 Name = Skulk
@@ -8772,3 +8772,27 @@ FunctionCode = GongTarget
 Flags = Contact,CanProtect,CanMirrorMove,Sound
 EffectChance = 20
 Description = Slams the target, causing reverberations that last 2-5 turns. 
+#-------------------------------
+[QUIVERINGTHRUST]
+Name = Quivering Thrust
+Type = SOUND
+Category = Physical
+Power = 90
+Accuracy = 90
+TotalPP = 15
+Target = AllNearFoes
+FunctionCode = None
+Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing,Sound
+Description = Vibrating limbs can pierce anything. It has a high critical-hit ratio.
+#-------------------------------
+[BURNINGLANDS]
+Name = Burning Lands
+Type = FIRE
+Category = Special
+Power = 60
+Accuracy = --
+TotalPP = 15
+Target = AllNearFoes
+FunctionCode = StartWildfireOnFoeSide
+Flags = CanProtect,CanMirrorMove
+Description = Cause all the vegetation in the area viscously ignite, setting the field ablaze. Doesn't miss.

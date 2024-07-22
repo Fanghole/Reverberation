@@ -935,6 +935,17 @@ HiddenAbilities = PIXILATE
 Height = 1.5
 Generation = 6
 #-------------------------------
+[MEGANIUM,1]
+FormName = Mega Meganium
+MegaStone = MEGANIUMITE
+Types = GRASS,FIRE
+BaseStats = 115,100,135,40,100,135
+BaseExp = 207
+Abilities = FLASHFIRE
+HiddenAbilities = FLASHFIRE
+Weight = 116.3
+Generation = 6
+#-------------------------------
 [CASTFORM,1]
 FormName = Sunny Form
 Types = FIRE
@@ -1517,9 +1528,15 @@ FormName = Chill Drive
 FormName = Douse Drive
 #-------------------------------
 [GRENINJA,1]
-Abilities = BATTLEBOND
-HiddenAbilities = BATTLEBOND
-EggGroups = Undiscovered
+FormName = Mega Greninja
+MegaStone = GRENINJITE
+BaseStats = 72,145,67,132,153,71
+Abilities = TECHNICIAN
+HiddenAbilities = TECHNICIAN
+Height = 1.3
+Weight = 57.5
+Pokedex = It forms a strong bond with it's trainer in the middle of the battle, synchronizing their energies, unleashing it's full potential.
+Generation = 7
 #-------------------------------
 [GRENINJA,2]
 FormName = Ash-Greninja
@@ -1667,7 +1684,7 @@ Pokedex = Females are a bit more selfish and aggressive than males. If they don'
 #-------------------------------
 [AEGISLASH,1]
 FormName = Blade Forme
-BaseStats = 60,140,50,60,140,50
+BaseStats = 60,150,50,60,150,50
 EVs = ATTACK,2,SPECIAL_ATTACK,1
 Pokedex = Once upon a time, a king with an Aegislash reigned over the land. His Pokémon eventually drained him of life, and his kingdom fell with him.
 #-------------------------------
