@@ -2655,6 +2655,42 @@ BPPrice = 50
 Flags = MegaStone,Fling_80
 Description = One of a variety of mysterious Mega Stones. Have Kangaskhan hold it, and it will be able to Mega Evolve.
 #-------------------------------
+[LAPRITE]
+Name = Laprite
+NamePlural = Laprites
+Pocket = 1
+Price = 0
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = One of a variety of mysterious Mega Stones. Have Lapras hold it, and it will be able to Mega Evolve.
+#-------------------------------
+[TORTERRITE]
+Name = Torterrite
+NamePlural = Torterrites
+Pocket = 1
+Price = 0
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = One of a variety of mysterious Mega Stones. Have Torterra hold it, and it will be able to Mega Evolve.
+#-------------------------------
+[INFERNITE]
+Name = Infernite
+NamePlural = Infernites
+Pocket = 1
+Price = 0
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = One of a variety of mysterious Mega Stones. Have Infernape hold it, and it will be able to Mega Evolve.
+#-------------------------------
+[EMPOLENITE]
+Name = Empolenite
+NamePlural = Empolenite
+Pocket = 1
+Price = 0
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = One of a variety of mysterious Mega Stones. Have Empoleon hold it, and it will be able to Mega Evolve.
+#-------------------------------
 [PINSIRITE]
 Name = Pinsirite
 NamePlural = Pinsirites
@@ -2969,6 +3005,24 @@ Price = 0
 BPPrice = 50
 Flags = MegaStone,Fling_80
 Description = One of a variety of mysterious Mega Stones. Have Meganium hold it, and it will be able to Mega Evolve.
+#-------------------------------
+[TYPHLOSIONITE]
+Name = Typhlosionite
+NamePlural = Typhlosionites
+Pocket = 1
+Price = 0
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = One of a variety of mysterious Mega Stones. Have Typhlosion hold it, and it will be able to Mega Evolve.
+#-------------------------------
+[GATRITE]
+Name = Gatrite
+NamePlural = Gatrites
+Pocket = 1
+Price = 0
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = One of a variety of mysterious Mega Stones. Have Feraligatr hold it, and it will be able to Mega Evolve.
 #-------------------------------
 [ABOMASITE]
 Name = Abomasite

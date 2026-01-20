@@ -1,4 +1,8 @@
 ﻿# See the documentation on the wiki to learn how to edit this file.
 #-------------------------------
-# Route201 (3) - Twinleaf City (2)
+# Route201 (3) - Twoleaf Town (2)
 3,South,0,2,North,4
+# Sandcrystal Town (6) - Twoleaf Town (2)
+6,South,0,2,North,74
+# Sandcrystal Town (6) - Route201 (3)
+6,West,0,3,East,0

@@ -933,16 +933,32 @@ end
 ################################################################################
 
 #===============================================================================
-# Burning Lands
+# Burning Land
 #===============================================================================
-# Starts the Wildfire effect on the opposing side for 4 turns.
+# Starts the Wildfire effect on the both sides for 4 turns. Remove terrain.
 #-------------------------------------------------------------------------------
-class Battle::Move::StartWildfireOnFoeSide < Battle::Move
+class Battle::Move::StartWildfireOnBothSides < Battle::Move
   def pbEffectAfterAllHits(user, target)
     return if !super
     return if @battle.pbAllFainted?(target.idxOwnSide)
-    return if user.pbOpposingSide.effects[PBEffects::Wildfire] > 0
     user.pbOpposingSide.effects[PBEffects::Wildfire] = 4
-    @battle.pbDisplay(_INTL("{1} were surrounded by fire!", user.pbOpposingTeam))
+    user.pbOwnSide.effects[PBEffects::Wildfire] = 4
+    @battle.pbDisplay(_INTL("The entire field burst into flames!"))
+  end
+
+  def pbEffectGeneral(user)
+    return if @battle.field.terrain == :None
+    case @battle.field.terrain
+    when :Electric
+      @battle.pbDisplay(_INTL("The electricity was burned away from the battlefield."))
+    when :Grassy
+      @battle.pbDisplay(_INTL("The grass was burned away from the battlefield."))
+    when :Misty
+      @battle.pbDisplay(_INTL("The mist was burned away from the battlefield."))
+    when :Psychic
+      @battle.pbDisplay(_INTL("The weirdness was burned away from the battlefield."))
+    end
+    @battle.field.terrain = :None
+    @battle.allBattlers.each { |battler| battler.pbAbilityOnTerrainChange }
   end
 end

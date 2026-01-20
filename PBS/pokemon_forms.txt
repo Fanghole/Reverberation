@@ -61,6 +61,7 @@ Generation = 6
 #-------------------------------
 [PIDGEOT,1]
 FormName = Mega Pidgeot
+Types = FLYING
 MegaStone = PIDGEOTITE
 BaseStats = 83,80,80,121,135,80
 BaseExp = 290
@@ -933,17 +934,6 @@ BaseExp = 207
 Abilities = PIXILATE
 HiddenAbilities = PIXILATE
 Height = 1.5
-Generation = 6
-#-------------------------------
-[MEGANIUM,1]
-FormName = Mega Meganium
-MegaStone = MEGANIUMITE
-Types = GRASS,FIRE
-BaseStats = 115,100,135,40,100,135
-BaseExp = 207
-Abilities = FLASHFIRE
-HiddenAbilities = FLASHFIRE
-Weight = 116.3
 Generation = 6
 #-------------------------------
 [CASTFORM,1]
@@ -2328,3 +2318,84 @@ Color = Black
 Shape = Quadruped
 Category = High King
 Pokedex = Legend says that by using its power to see all events from past to future, this Pokémon saved the creatures of a forest from a meteorite strike.
+#-------------------------------
+[MEGANIUM,1]
+FormName = Mega Meganium
+MegaStone = MEGANIUMITE
+Types = GRASS,FIRE
+BaseStats = 115,100,135,40,100,135
+BaseExp = 207
+Abilities = FLASHFIRE
+HiddenAbilities = FLASHFIRE
+Weight = 116.8
+Generation = 6
+Pokedex = The energy of Mega Evolution awakened it. The flowers on it burst in to brilliant flames causing the air to fill with a pleasent herby aroma.
+#-------------------------------
+[TYPHLOSION,2]
+FormName = Mega Typhlosion
+MegaStone = TYPHLOSIONITE
+BaseStats = 90,84,60,110,145,145
+BaseExp = 207
+Abilities = BERSERK
+HiddenAbilities = BERSERK
+Weight = 89.5
+Generation = 6
+Pokedex = The energy of Mega Evolution awakened it. It explodes with fiery rage.
+#-------------------------------
+[FERALIGATR,1]
+FormName = Mega Feraligatr
+MegaStone = GATRITE
+BaseStats = 105,149,120,90,80,86
+BaseExp = 207
+Abilities = STRONGJAW
+HiddenAbilities = STRONGJAW
+Weight = 98.1
+Generation = 6
+Pokedex = The energy of Mega Evolution awakened it. It's entire upper bodymass is conecentrated on it's jaws.
+#-------------------------------
+[LAPRAS,1]
+FormName = Mega Lapras
+MegaStone = LAPRITE
+BaseStats = 154,115,80,76,115,95
+BaseExp = 207
+Abilities = LEVITATE
+HiddenAbilities = LEVITATE
+Weight = 785
+Generation = 6
+Pokedex = The energy of Mega Evolution awakened it. It can transport even in the air.
+#-------------------------------
+[TORTERRA,1]
+FormName = Mega Torterra
+MegaStone = TORTERRITE
+BaseStats = 151,149,145,20,75,85
+BaseExp = 207
+Abilities = REGENERATOR
+HiddenAbilities = REGENERATOR
+Height = 26
+Weight = 2156.8
+Generation = 6
+Pokedex = The energy of Mega Evolution awakened it. It grows a lot.
+#-------------------------------
+[INFERNAPE,1]
+FormName = Mega Infernape
+MegaStone = INFERNITE
+BaseStats = 76,144,71,128,144,71
+BaseExp = 207
+Abilities = INNERFOCUS
+HiddenAbilities = INNERFOCUS
+Height = 26
+Weight = 2156.8
+Generation = 6
+Pokedex = The energy of Mega Evolution awakened it. It enlightens.
+#-------------------------------
+[EMPOLEON,1]
+FormName = Mega Empoleon
+MegaStone = EMPOLENITE
+BaseStats = 84,111,113,60,136,126
+BaseExp = 207
+Abilities = OWNTEMPO
+HiddenAbilities = OWNTEMPO
+Height = 26
+Weight = 156.8
+Generation = 6
+Pokedex = The energy of Mega Evolution awakened it. It gains a ton of confidence.

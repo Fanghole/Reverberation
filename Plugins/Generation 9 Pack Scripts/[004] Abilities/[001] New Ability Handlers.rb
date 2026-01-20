@@ -540,3 +540,13 @@ Battle::AbilityEffects::SpeedCalc.add(:PROTOSYNTHESIS,
 )
 
 Battle::AbilityEffects::SpeedCalc.copy(:PROTOSYNTHESIS, :QUARKDRIVE)
+
+#===============================================================================
+# Own Tempo add Erosion immunity
+#===============================================================================
+
+Battle::AbilityEffects::StatusImmunity.add(:OWNTEMPO,
+  proc { |ability, battler, status|
+    next true if status == :EROSION
+  }
+)

@@ -158,7 +158,7 @@ Accuracy = 100
 TotalPP = 20
 Target = NearOther
 FunctionCode = UserConsumeTargetBerry
-Flags = Contact,CanProtect,CanMirrorMove
+Flags = Contact,CanProtect,CanMirrorMove,Biting
 Description = The user bites the target. If the target is holding a Berry, the user eats it and gains its effect.
 #-------------------------------
 [SILVERWIND]
@@ -5910,7 +5910,7 @@ Name = Flash
 Type = NORMAL
 Category = Status
 Accuracy = 100
-TotalPP = 20
+TotalPP = 5
 Target = NearOther
 FunctionCode = LowerTargetAccuracy1
 Flags = CanProtect,CanMirrorMove
@@ -8785,14 +8785,26 @@ FunctionCode = None
 Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing,Sound
 Description = Vibrating limbs can pierce anything. It has a high critical-hit ratio.
 #-------------------------------
-[BURNINGLANDS]
-Name = Burning Lands
+[BURNINGLAND]
+Name = Burning Land
 Type = FIRE
 Category = Special
-Power = 60
-Accuracy = --
+Power = 75
+Accuracy = 0
 TotalPP = 15
-Target = AllNearFoes
-FunctionCode = StartWildfireOnFoeSide
+Target = AllNearOthers
+FunctionCode = StartWildfireOnBothSides
 Flags = CanProtect,CanMirrorMove
-Description = Cause all the vegetation in the area viscously ignite, setting the field ablaze. Doesn't miss.
+Description = Causes the vegetation/terrain viscously ignite, setting the field ablaze. Doesn't miss.
+#-------------------------------
+[DEATHROLL]
+Name = Death Roll
+Type = WATER
+Category = Physical
+Power = 75
+Accuracy = 100
+TotalPP = 15
+Target = NearOther
+FunctionCode = BindTarget
+Flags = Contact,CanProtect,CanMirrorMove,Biting
+Description = The target is bitten and spun around in water for four to five turns.
